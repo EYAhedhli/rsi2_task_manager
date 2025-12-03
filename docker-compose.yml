@@ -1,0 +1,14 @@
+services:
+  serveur:
+    build: .
+    ports:
+      - "5000:5000"
+    command: python serveur.py
+
+  client:
+    build: .
+    depends_on:
+      - serveur
+    stdin_open: true
+    tty: true
+    command: python menu.py
